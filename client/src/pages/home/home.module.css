@@ -1,0 +1,37 @@
+.authPage { min-height: 100vh; background: linear-gradient(160deg, #e8f5e9 0%, #f1f8e9 40%, #f5f5f5 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+.authHero { text-align: center; margin-bottom: 32px; }
+.authLogo { font-size: 72px; display: block; margin-bottom: 12px; filter: drop-shadow(0 4px 8px rgba(45,138,78,0.2)); }
+.authHero h1 { font-size: 36px; font-weight: 800; color: #2d8a4e; margin-bottom: 6px; letter-spacing: -0.02em; }
+.authHero p { color: #66bb6a; font-size: 17px; font-weight: 500; }
+.authCard { width: 100%; max-width: 360px; border-radius: 20px !important; padding: 28px 24px !important; box-shadow: 0 4px 24px rgba(0,0,0,0.06) !important; }
+.input { width: 100%; padding: 14px 16px; margin-bottom: 12px; border: 2px solid #e8e8e8; border-radius: 12px; font-size: 15px; outline: none; transition: all 0.2s; background: #fafafa; font-family: inherit; }
+.input:focus { border-color: #2d8a4e; background: #fff; box-shadow: 0 0 0 4px rgba(45,138,78,0.08); }
+
+.page { padding: 20px 16px 24px; min-height: 100vh; background: linear-gradient(180deg, #f0f7f0 0%, #fafafa 100%); }
+.greeting { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.greeting h2 { font-size: 26px; font-weight: 700; color: #1a1a2e; }
+.greeting p { color: #8a9b8e; font-size: 15px; margin-top: 4px; font-weight: 500; }
+.avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; overflow: hidden; box-shadow: 0 4px 12px rgba(45,138,78,0.2); transition: transform 0.2s; }
+.avatar:hover { transform: scale(1.05); }
+.avatarImg { width: 100%; height: 100%; object-fit: cover; }
+
+.achievementCard { border-radius: 16px !important; margin-bottom: 14px; border: none !important; box-shadow: var(--card-shadow) !important; background: #fff !important; padding: 14px 16px !important; }
+.alertCard { border-radius: 16px !important; margin-bottom: 14px; background: linear-gradient(135deg, #fff8e1, #fff3e0) !important; border: none !important; }
+.alert { display: flex; align-items: center; gap: 8px; color: #e65100; font-size: 14px; padding: 6px; font-weight: 500; }
+
+.quickGrid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.quickCard { text-align: center; padding: 20px 6px !important; border-radius: 16px !important; cursor: pointer; border: none !important; box-shadow: var(--card-shadow) !important; transition: all 0.25s; background: #fff !important; }
+.quickCard:active { transform: scale(0.96); box-shadow: var(--card-hover-shadow) !important; }
+.quickNum { display: block; font-size: 26px; font-weight: 700; color: #1a1a2e; }
+.quickLabel { display: block; font-size: 12px; color: #8a9b8e; margin-top: 4px; font-weight: 500; }
+
+.actionCard { border-radius: 16px !important; margin-bottom: 16px; padding: 20px !important; border: none !important; box-shadow: var(--card-shadow) !important; background: #fff !important; }
+
+.recentCard { border-radius: 16px !important; border: none !important; box-shadow: var(--card-shadow) !important; background: #fff !important; }
+.plantItem { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f5f5f5; cursor: pointer; transition: background 0.15s; border-radius: 8px; margin: 0 -4px; padding-left: 4px; padding-right: 4px; }
+.plantItem:hover { background: #f9fdf9; }
+.plantItem:last-child { border-bottom: none; }
+.plantIcon { font-size: 32px; width: 44px; height: 44px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.plantInfo { flex: 1; }
+.plantName { font-size: 15px; font-weight: 600; color: #1a1a2e; }
+.plantMeta { font-size: 13px; color: #8a9b8e; margin-top: 2px; }

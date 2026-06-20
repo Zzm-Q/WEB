@@ -1,0 +1,237 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String
+  name         String
+  avatar       String?
+  phone        String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  plants       Plant[]
+  carePlans    CarePlan[]
+  careTasks    CareTask[]
+  careRecords  CareRecord[]
+  tokens       RefreshToken[]
+  notifications Notification[]
+  achievements Achievement[]
+  checkIns     CheckIn[]
+  devices      Device[]
+  posts        Post[]
+  comments     Comment[]
+  likes        Like[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Plant {
+  id                String      @id @default(uuid())
+  userId            String
+  user              User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name              String
+  species           String
+  image             String?
+  status            String      @default("healthy")
+  health            String      @default("good")
+  location          String?
+  wateringFrequency Int         @default(7)
+  lastWatered       DateTime?
+  nextWatering      DateTime?
+  notes             String?
+  description       String?
+  careLevel         String?
+  lightNeeds        String?
+  waterNeeds        String?
+  temperatureMin    Float?
+  temperatureMax    Float?
+  humidity          Float?
+  careTips          String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  carePlans         CarePlan[]
+  careTasks         CareTask[]
+  careRecords       CareRecord[]
+  growthRecords     GrowthRecord[]
+  notifications     Notification[]
+}
+
+model CarePlan {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plantId      String
+  plant        Plant     @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  scheduleType String    @default("weekly")
+  scheduleData String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  tasks        CareTask[]
+}
+
+model CareTask {
+  id          String      @id @default(uuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plantId     String
+  plant       Plant       @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  planId      String?
+  plan        CarePlan?   @relation(fields: [planId], references: [id], onDelete: SetNull)
+  title       String
+  type        String      @default("other")
+  description String?
+  dueDate     DateTime
+  status      String      @default("pending")
+  priority    String      @default("medium")
+  completedAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  records     CareRecord[]
+}
+
+model CareRecord {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plantId   String
+  plant     Plant     @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  taskId    String?
+  task      CareTask? @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  action    String
+  notes     String?
+  images    String?
+  createdAt DateTime  @default(now())
+}
+
+model PlantEncyclopedia {
+  id          String  @id @default(uuid())
+  name        String
+  species     String
+  image       String?
+  description String
+  careLevel   String  @default("easy")
+  lightNeeds  String  @default("medium")
+  waterNeeds  String  @default("medium")
+  careTips    String  // JSON array
+  isPublic    Boolean @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model GrowthRecord {
+  id        String   @id @default(uuid())
+  plantId    String
+  plant      Plant    @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  image      String?
+  height     Float?
+  leafCount  Int?
+  notes      String?
+  recordedAt DateTime @default(now())
+  createdAt  DateTime @default(now())
+}
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plantId    String?
+  plant      Plant?    @relation(fields: [plantId], references: [id], onDelete: SetNull)
+  type       String   // task_reminder | watering | tip | system
+  title      String
+  content    String
+  isRead     Boolean  @default(false)
+  triggerAt  DateTime?
+  createdAt  DateTime @default(now())
+}
+
+model Post {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  content      String
+  images       String?
+  tag          String    @default("other")
+  likeCount    Int       @default(0)
+  commentCount Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  comments     Comment[]
+  likes        Like[]
+}
+
+model Comment {
+  id        String    @id @default(uuid())
+  postId    String
+  post      Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String
+  parentId  String?
+  parent    Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[] @relation("CommentReplies")
+  likeCount Int       @default(0)
+  createdAt DateTime  @default(now())
+  likes     Like[]
+}
+
+model Like {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postId    String?
+  post      Post?     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  commentId String?
+  comment   Comment?  @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+}
+
+model Achievement {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type       String   // streak | count | milestone | special
+  title      String
+  desc       String
+  icon       String   // emoji
+  unlockedAt DateTime @default(now())
+}
+
+model CheckIn {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      String   // YYYY-MM-DD
+  streak    Int      @default(1)
+  createdAt DateTime @default(now())
+}
+
+model Device {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  type       String   // sensor | irrigation | light | fan | heater | camera | other
+  status     String   @default("offline")  // online | offline | error
+  location   String?
+  model      String?  // 设备型号
+  params     String?  // JSON，存储温度/湿度/阈值等参数
+  lastActive DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}

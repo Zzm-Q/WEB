@@ -1,0 +1,15 @@
+.page { padding: 20px 16px; min-height: 100vh; background: linear-gradient(180deg, #eef2ff 0%, #fafafa 100%); }
+.title { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 18px; }
+.numGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.numCard { text-align: center; padding: 24px 12px !important; border-radius: 16px !important; border: none !important; box-shadow: 0 2px 12px rgba(0,0,0,0.03) !important; background: #fff !important; }
+.num { display: block; font-size: 32px; font-weight: 800; color: #1a1a2e; }
+.numLabel { display: block; font-size: 13px; color: #8a9b8e; margin-top: 6px; font-weight: 500; }
+.chartCard { border-radius: 16px !important; margin-bottom: 16px; border: none !important; box-shadow: 0 2px 12px rgba(0,0,0,0.03) !important; background: #fff !important; }
+.chartTitle { margin-bottom: 18px; font-size: 17px; font-weight: 700; color: #1a1a2e; }
+.barWrap { display: flex; flex-direction: column; gap: 12px; }
+.barRow { display: flex; align-items: center; gap: 10px; }
+.barLabel { width: 56px; font-size: 13px; color: #5a6b5e; font-weight: 500; }
+.barTrack { flex: 1; height: 26px; background: #f0f2f0; border-radius: 13px; overflow: hidden; }
+.barFill { height: 100%; border-radius: 13px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.barNum { width: 28px; font-size: 14px; font-weight: 700; color: #1a1a2e; text-align: right; }
+.grid2 { display: flex; gap: 10px; margin-top: 16px; }

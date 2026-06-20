@@ -1,0 +1,18 @@
+.page { padding: 20px 16px; min-height: 100vh; background: linear-gradient(180deg, #f0f7f0 0%, #fafafa 100%); }
+.header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.header h2 { flex: 1; font-size: 20px; font-weight: 700; color: #1a1a2e; }
+.back { color: #2d8a4e; cursor: pointer; font-size: 15px; font-weight: 600; }
+.form { border-radius: 16px !important; margin-bottom: 14px; border: none !important; box-shadow: 0 2px 12px rgba(0,0,0,0.03) !important; background: #fff !important; }
+.uploadBtn { cursor: pointer; margin: 14px 16px; border: 2px dashed #c8e6c9; border-radius: 14px; overflow: hidden; }
+.uploadPlace { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 120px; color: #81c784; }
+.uploadPlace span { font-size: 40px; }
+.uploadPlace p { font-size: 14px; margin-top: 6px; font-weight: 500; }
+.empty { border-radius: 16px !important; border: none !important; box-shadow: 0 2px 12px rgba(0,0,0,0.03) !important; }
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #2d8a4e, #c8e6c9); }
+.item { position: relative; margin-bottom: 18px; }
+.dot { position: absolute; left: -23px; top: 18px; width: 16px; height: 16px; border-radius: 50%; background: #2d8a4e; border: 3px solid #e8f5e9; z-index: 1; box-shadow: 0 2px 8px rgba(45,138,78,0.2); }
+.card { border-radius: 14px !important; border: none !important; box-shadow: 0 2px 12px rgba(0,0,0,0.03) !important; background: #fff !important; }
+.date { font-size: 14px; color: #2d8a4e; font-weight: 700; margin-bottom: 6px; }
+.meta { display: flex; gap: 18px; font-size: 14px; color: #5a6b5e; }
+.note { font-size: 14px; color: #8a9b8e; margin-top: 6px; }

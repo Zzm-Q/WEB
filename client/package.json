@@ -1,0 +1,25 @@
+{
+  "name": "client",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "tsc -b && vite build" },
+  "dependencies": {
+    "@greenly/shared": "*",
+    "@react-vant/icons": "^0.1.0",
+    "axios": "^1.11.0",
+    "lib-flexible": "^0.3.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.7.1",
+    "react-vant": "^3.3.5",
+    "zustand": "^5.0.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "postcss-pxtorem": "^6.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

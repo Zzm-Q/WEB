@@ -1,0 +1,8 @@
+.page { padding: 20px 16px; min-height: 100vh; background: linear-gradient(180deg, #f0f7f0 0%, #fafafa 100%); }
+.title { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 18px; }
+.card { border-radius: 16px !important; overflow: hidden; border: none !important; box-shadow: 0 2px 12px rgba(0,0,0,0.03) !important; background: #fff !important; }
+.imageUpload { margin: 16px; border: 2px dashed #c8e6c9; border-radius: 14px; cursor: pointer; overflow: hidden; transition: border-color 0.2s; }
+.imageUpload:hover { border-color: #43a047; }
+.uploadPlaceholder { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 160px; color: #81c784; }
+.uploadPlaceholder span { font-size: 44px; }
+.uploadPlaceholder p { margin-top: 8px; font-size: 14px; font-weight: 500; }

@@ -1,0 +1,32 @@
+.page { padding: 24px 32px; max-width: 1200px; margin: 0 auto; min-height: 100vh; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.header h2 { font-size: 24px; font-weight: 700; color: #111827; }
+
+/* 签到 */
+.checkinCard { border-radius: 12px !important; margin-bottom: 16px; border: 1px solid #e5e7eb !important; box-shadow: none !important; }
+.checkinTop { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.checkinTitle { font-size: 15px; font-weight: 600; color: #111827; }
+.checkinStreak { font-size: 13px; color: #f59e0b; margin-top: 2px; font-weight: 600; }
+.calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.calDay { text-align: center; padding: 6px 0; border-radius: 6px; font-size: 12px; color: #9ca3af; }
+.calChecked { background: #d1fae5; color: #059669; font-weight: 600; }
+.calToday { background: #111827; color: #fff; font-weight: 700; }
+.calFuture { color: #d1d5db; }
+.calLegend { display: flex; gap: 16px; margin-top: 8px; font-size: 11px; color: #9ca3af; align-items: center; }
+.dotChecked { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #059669; margin-right: 4px; }
+.dotToday { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #111827; margin-right: 4px; }
+
+/* 统计 */
+.statsCard { border-radius: 12px !important; margin-bottom: 16px; border: 1px solid #e5e7eb !important; box-shadow: none !important; }
+.statsRow { display: flex; gap: 8px; }
+.statItem { flex: 1; text-align: center; padding: 12px 4px; background: #f9fafb; border-radius: 10px; }
+.statVal { display: block; font-size: 22px; font-weight: 700; color: #111827; }
+.statLbl { display: block; font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+/* 任务 */
+.card { border-radius: 12px !important; margin-bottom: 14px; border: 1px solid #e5e7eb !important; box-shadow: none !important; }
+.task { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+.task:last-child { border-bottom: none; }
+.taskLeft { flex: 1; }
+.taskTitle { font-size: 14px; font-weight: 600; color: #111827; }
+.taskMeta { font-size: 12px; color: #9ca3af; margin-top: 2px; }

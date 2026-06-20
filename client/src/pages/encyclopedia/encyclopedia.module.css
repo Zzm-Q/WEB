@@ -1,0 +1,18 @@
+.page { padding: 20px 16px; min-height: 100vh; background: linear-gradient(180deg, #f3ece5 0%, #fafafa 100%); }
+.title { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+.subtitle { color: #8a9b8e; font-size: 14px; margin-bottom: 16px; font-weight: 500; }
+.filter { display: flex; gap: 8px; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { cursor: pointer; border-radius: 16px !important; overflow: hidden; border: none !important; box-shadow: 0 2px 12px rgba(0,0,0,0.03) !important; background: #fff !important; transition: transform 0.2s; }
+.card:active { transform: scale(0.97); }
+.cardImg { height: 100px; background: linear-gradient(160deg, #e8d5c8, #d7ccc8, #bcaaa4); display: flex; align-items: center; justify-content: center; }
+.cardEmoji { font-size: 44px; }
+.cardBody { padding: 14px 14px 12px; }
+.cardName { font-weight: 700; font-size: 15px; color: #1a1a2e; }
+.cardSpecies { font-size: 13px; color: #8a9b8e; margin-top: 2px; }
+.detailPage { min-height: 100vh; background: #fafafa; }
+.detailHeader { background: linear-gradient(160deg, #5d4037, #8d6e63, #6d4c41); color: #fff; padding: 32px 20px 24px; }
+.backBtn { cursor: pointer; font-size: 15px; opacity: 0.85; display: block; margin-bottom: 12px; }
+.detailHeader h2 { font-size: 30px; font-weight: 800; margin-bottom: 4px; }
+.detailHeader p { opacity: 0.9; font-size: 15px; }
+.detailContent { padding: 16px; }
