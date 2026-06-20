@@ -128,21 +128,21 @@ model PlantEncyclopedia {
   careLevel   String  @default("easy")
   lightNeeds  String  @default("medium")
   waterNeeds  String  @default("medium")
-  careTips    String  // JSON array
+  careTips    String
   isPublic    Boolean @default(true)
   createdAt   DateTime @default(now())
 }
 
 model GrowthRecord {
-  id        String   @id @default(uuid())
-  plantId    String
-  plant      Plant    @relation(fields: [plantId], references: [id], onDelete: Cascade)
-  image      String?
-  height     Float?
-  leafCount  Int?
-  notes      String?
-  recordedAt DateTime @default(now())
-  createdAt  DateTime @default(now())
+  id         String   @id @default(uuid())
+  plantId     String
+  plant       Plant    @relation(fields: [plantId], references: [id], onDelete: Cascade)
+  image       String?
+  height      Float?
+  leafCount   Int?
+  notes       String?
+  recordedAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
 }
 
 model Notification {
@@ -151,12 +151,12 @@ model Notification {
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   plantId    String?
   plant      Plant?    @relation(fields: [plantId], references: [id], onDelete: SetNull)
-  type       String   // task_reminder | watering | tip | system
+  type       String
   title      String
   content    String
-  isRead     Boolean  @default(false)
+  isRead     Boolean   @default(false)
   triggerAt  DateTime?
-  createdAt  DateTime @default(now())
+  createdAt  DateTime  @default(now())
 }
 
 model Post {
@@ -205,10 +205,10 @@ model Achievement {
   id         String   @id @default(uuid())
   userId     String
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type       String   // streak | count | milestone | special
+  type       String
   title      String
   desc       String
-  icon       String   // emoji
+  icon       String
   unlockedAt DateTime @default(now())
 }
 
@@ -216,7 +216,7 @@ model CheckIn {
   id        String   @id @default(uuid())
   userId    String
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  date      String   // YYYY-MM-DD
+  date      String
   streak    Int      @default(1)
   createdAt DateTime @default(now())
 }
@@ -226,11 +226,11 @@ model Device {
   userId     String
   user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   name       String
-  type       String   // sensor | irrigation | light | fan | heater | camera | other
-  status     String   @default("offline")  // online | offline | error
+  type       String
+  status     String   @default("offline")
   location   String?
-  model      String?  // 设备型号
-  params     String?  // JSON，存储温度/湿度/阈值等参数
+  model      String?
+  params     String?
   lastActive DateTime?
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt

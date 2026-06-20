@@ -84,7 +84,7 @@ r.get('/:id', (req, res) => encyclopediaService.getById(req.params.id).then(d =>
  */
 r.post('/', auth, (req, res) => encyclopediaService.create(req.body).then(d => res.status(201).json({ success: true, data: d })).catch(e => res.status(500).json({ success: false, message: e.message })));
 
-r.put('/:id', auth, (req, res) => encyclopediaService.update(req.params.id, req.body).then(d => res.json({ success: true, data: d })).catch(e => res.status(e.code||500).json({ success: false, message: e.message })));
-r.delete('/:id', auth, (req, res) => encyclopediaService.remove(req.params.id).then(() => res.json({ success: true })).catch(e => res.status(500).json({ success: false, message: e.message })));
+r.put('/:id', auth, (req, res) => encyclopediaService.update(req.params.id as string, req.body).then(d => res.json({ success: true, data: d })).catch(e => res.status(e.code||500).json({ success: false, message: e.message })));
+r.delete('/:id', auth, (req, res) => encyclopediaService.remove(req.params.id as string).then(() => res.json({ success: true })).catch(e => res.status(500).json({ success: false, message: e.message })));
 
 export default r;
